@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padrões com Estrelas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a2e;
+            color: #e6e6e6;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #4cc9f0;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .description {
+            color: #b8b8b8;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .patterns-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .pattern-card {
+            background-color: #16213e;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .pattern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .pattern-title {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #0f3460;
+            font-size: 1.3rem;
+        }
+        
+        .pattern-output {
+            background-color: #0f3460;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 150px;
+            font-family: 'Courier New', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            color: #f72585;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .btn-generate {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .btn-generate:hover {
+            background-color: #3a56d4;
+        }
+        
+        .tree-container {
+            background-color: #16213e;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tree-title {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .tree-output {
+            background-color: #0f3460;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            color: #4ade80;
+            font-weight: bold;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .tree-btn {
+            background-color: #06d6a0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+            display: block;
+            margin: 15px auto 0;
+        }
+        
+        .tree-btn:hover {
+            background-color: #05b386;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #0f3460;
+            color: #b8b8b8;
+        }
+        
+        @media (max-width: 768px) {
+            .patterns-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gerador de Padrões com Estrelas</h1>
+            <p class="description">Esta aplicação gera 15 padrões diferentes utilizando loops em JavaScript. Clique no botão de cada cartão para gerar o padrão correspondente.</p>
+        </header>
+        
+        <div class="patterns-container" id="patterns-container">
+            <!-- Os cartões de padrões serão gerados por JavaScript -->
+        </div>
+        
+        <div class="tree-container">
+            <h2 class="tree-title">Árvore de Natal (Extra)</h2>
+            <div class="tree-output" id="tree-output">
+                Clique no botão abaixo para gerar uma árvore de natal!
+            </div>
+            <button class="tree-btn" id="generate-tree">Gerar Árvore de Natal</button>
+        </div>
+        
+        <footer>
+            <p>Desenvolvido com HTML, CSS e JavaScript | Padrões gerados com loops</p>
+        </footer>
+    </div>
+
+    <script>
+        // Array com os padrões a serem gerados
+        const patterns = [
+            { id: 1, title: "1. Padrão de estrela quadrada", func: generateSquare },
+            { id: 2, title: "2. Padrão quadrado oco", func: generateHollowSquare },
+            { id: 3, title: "3. Padrão de triângulo retângulo", func: generateRightTriangle },
+            { id: 4, title: "4. Padrão de triângulo esquerdo", func: generateLeftTriangle },
+            { id: 5, title: "5. Padrão de estrela em triângulo descendente", func: generateDescendingTriangle },
+            { id: 6, title: "6. Padrão de estrela em triângulo oco", func: generateHollowTriangle },
+            { id: 7, title: "7. Padrão de pirâmide", func: generatePyramid },
+            { id: 8, title: "8. Padrão de pirâmide invertida", func: generateInvertedPyramid },
+            { id: 9, title: "9. Padrão de pirâmide oca", func: generateHollowPyramid },
+            { id: 10, title: "10. Padrão de diamante", func: generateDiamond },
+            { id: 11, title: "11. Padrão de diamante oco", func: generateHollowDiamond },
+            { id: 12, title: "12. Padrão de estrela de ampulheta", func: generateHourglass },
+            { id: 13, title: "13. Padrão de estrela pascal direita", func: generateRightPascal },
+            { id: 14, title: "14. Padrão de estrela pascal à esquerda", func: generateLeftPascal },
+            { id: 15, title: "15. Padrão de estrela do coração", func: generateHeart }
+        ];
+
+        // Funções para gerar os padrões
+
+        // 1. Quadrado sólido
+        function generateSquare(size = 5) {
+            let pattern = "";
+            for (let i = 0; i < size; i++) {
+                for (let j = 0; j < size; j++) {
+                    pattern += "* ";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 2. Quadrado oco
+        function generateHollowSquare(size = 5) {
+            let pattern = "";
+            for (let i = 0; i < size; i++) {
+                for (let j = 0; j < size; j++) {
+                    if (i === 0 || i === size - 1 || j === 0 || j === size - 1) {
+                        pattern += "* ";
+                    } else {
+                        pattern += "  ";
+                    }
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 3. Triângulo retângulo
+        function generateRightTriangle(size = 5) {
+            let pattern = "";
+            for (let i = 0; i < size; i++) {
+                for (let j = 0; j <= i; j++) {
+                    pattern += "* ";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 4. Triângulo esquerdo
+        function generateLeftTriangle(size = 5) {
+            let pattern = "";
+            for (let i = 0; i < size; i++) {
+                // Adiciona espaços
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += "  ";
+                }
+                // Adiciona estrelas
+                for (let k = 0; k <= i; k++) {
+                    pattern += "* ";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 5. Triângulo descendente
+        function generateDescendingTriangle(size = 5) {
+            let pattern = "";
+            for (let i = size; i > 0; i--) {
+                for (let j = 0; j < i; j++) {
+                    pattern += "* ";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 6. Triângulo oco
+        function generateHollowTriangle(size = 5) {
+            let pattern = "";
+            for (let i = 1; i <= size; i++) {
+                for (let j = 1; j <= i; j++) {
+                    if (i === size || j === 1 || j === i) {
+                        pattern += "* ";
+                    } else {
+                        pattern += "  ";
+                    }
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 7. Pirâmide
+        function generatePyramid(size = 5) {
+            let pattern = "";
+            for (let i = 0; i < size; i++) {
+                // Adiciona espaços
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += " ";
+                }
+                // Adiciona estrelas
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    pattern += "*";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 8. Pirâmide invertida
+        function generateInvertedPyramid(size = 5) {
+            let pattern = "";
+            for (let i = size - 1; i >= 0; i--) {
+                // Adiciona espaços
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += " ";
+                }
+                // Adiciona estrelas
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    pattern += "*";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 9. Pirâmide oca
+        function generateHollowPyramid(size = 5) {
+            let pattern = "";
+            for (let i = 0; i < size; i++) {
+                // Adiciona espaços
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += " ";
+                }
+                // Adiciona estrelas
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    if (i === size - 1 || k === 0 || k === 2 * i) {
+                        pattern += "*";
+                    } else {
+                        pattern += " ";
+                    }
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 10. Diamante
+        function generateDiamond(size = 5) {
+            let pattern = "";
+            // Parte superior
+            for (let i = 0; i < size; i++) {
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += " ";
+                }
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    pattern += "*";
+                }
+                pattern += "\n";
+            }
+            // Parte inferior
+            for (let i = size - 2; i >= 0; i--) {
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += " ";
+                }
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    pattern += "*";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 11. Diamante oco
+        function generateHollowDiamond(size = 5) {
+            let pattern = "";
+            // Parte superior
+            for (let i = 0; i < size; i++) {
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += " ";
+                }
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    if (k === 0 || k === 2 * i) {
+                        pattern += "*";
+                    } else {
+                        pattern += " ";
+                    }
+                }
+                pattern += "\n";
+            }
+            // Parte inferior
+            for (let i = size - 2; i >= 0; i--) {
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += " ";
+                }
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    if (k === 0 || k === 2 * i) {
+                        pattern += "*";
+                    } else {
+                        pattern += " ";
+                    }
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 12. Ampulheta
+        function generateHourglass(size = 5) {
+            let pattern = "";
+            // Parte superior
+            for (let i = size - 1; i >= 0; i--) {
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += " ";
+                }
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    pattern += "*";
+                }
+                pattern += "\n";
+            }
+            // Parte inferior
+            for (let i = 1; i < size; i++) {
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += " ";
+                }
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    pattern += "*";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 13. Pascal direita
+        function generateRightPascal(size = 5) {
+            let pattern = "";
+            // Parte superior
+            for (let i = 0; i < size; i++) {
+                for (let j = 0; j <= i; j++) {
+                    pattern += "* ";
+                }
+                pattern += "\n";
+            }
+            // Parte inferior
+            for (let i = size - 1; i > 0; i--) {
+                for (let j = 0; j < i; j++) {
+                    pattern += "* ";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 14. Pascal esquerda
+        function generateLeftPascal(size = 5) {
+            let pattern = "";
+            // Parte superior
+            for (let i = 0; i < size; i++) {
+                for (let j = 0; j < size - i - 1; j++) {
+                    pattern += "  ";
+                }
+                for (let k = 0; k <= i; k++) {
+                    pattern += "* ";
+                }
+                pattern += "\n";
+            }
+            // Parte inferior
+            for (let i = size - 1; i > 0; i--) {
+                for (let j = 0; j < size - i; j++) {
+                    pattern += "  ";
+                }
+                for (let k = 0; k < i; k++) {
+                    pattern += "* ";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // 15. Coração
+        function generateHeart(size = 6) {
+            let pattern = "";
+            // Parte superior do coração
+            for (let i = size / 2; i <= size; i += 2) {
+                // Espaços à esquerda
+                for (let j = 1; j < size - i; j += 2) {
+                    pattern += " ";
+                }
+                // Estrelas à esquerda
+                for (let j = 1; j <= i; j++) {
+                    pattern += "*";
+                }
+                // Espaços no meio
+                for (let j = 1; j <= size - i; j++) {
+                    pattern += " ";
+                }
+                // Estrelas à direita
+                for (let j = 1; j <= i; j++) {
+                    pattern += "*";
+                }
+                pattern += "\n";
+            }
+            // Parte inferior do coração
+            for (let i = size; i >= 1; i--) {
+                // Espaços à esquerda
+                for (let j = i; j < size; j++) {
+                    pattern += " ";
+                }
+                // Estrelas
+                for (let j = 1; j <= (i * 2) - 1; j++) {
+                    pattern += "*";
+                }
+                pattern += "\n";
+            }
+            return pattern;
+        }
+
+        // Função para gerar árvore de natal (extra)
+        function generateChristmasTree(height = 8) {
+            let pattern = "";
+            
+            // Folhas da árvore
+            for (let i = 0; i < height; i++) {
+                // Espaços antes das estrelas
+                for (let j = 0; j < height - i - 1; j++) {
+                    pattern += " ";
+                }
+                // Estrelas
+                for (let k = 0; k < 2 * i + 1; k++) {
+                    // Adicionar decorações aleatórias
+                    if (i > 0 && Math.random() > 0.7 && k > 0 && k < 2 * i) {
+                        const decorations = ['o', '@', '+', '•'];
+                        pattern += decorations[Math.floor(Math.random() * decorations.length)];
+                    } else {
+                        pattern += "*";
+                    }
+                }
+                pattern += "\n";
+            }
+            
+            // Tronco da árvore
+            const trunkWidth = Math.max(3, Math.floor(height / 3));
+            const trunkHeight = Math.max(2, Math.floor(height / 4));
+            const trunkSpaces = height - Math.floor(trunkWidth / 2) - 1;
+            
+            for (let i = 0; i < trunkHeight; i++) {
+                for (let j = 0; j < trunkSpaces; j++) {
+                    pattern += " ";
+                }
+                for (let k = 0; k < trunkWidth; k++) {
+                    pattern += "#";
+                }
+                pattern += "\n";
+            }
+            
+            // Mensagem de Natal
+            pattern += "\n    Feliz Natal!";
+            
+            return pattern;
+        }
+
+        // Função para criar os cartões de padrões
+        function createPatternCards() {
+            const container = document.getElementById('patterns-container');
+            
+            patterns.forEach(pattern => {
+                const card = document.createElement('div');
+                card.className = 'pattern-card';
+                
+                const title = document.createElement('h3');
+                title.className = 'pattern-title';
+                title.textContent = pattern.title;
+                
+                const output = document.createElement('div');
+                output.className = 'pattern-output';
+                output.id = `pattern-${pattern.id}`;
+                output.textContent = `Clique no botão para gerar o padrão ${pattern.id}`;
+                
+                const button = document.createElement('button');
+                button.className = 'btn-generate';
+                button.textContent = 'Gerar Padrão';
+                button.onclick = () => {
+                    output.textContent = pattern.func();
+                };
+                
+                card.appendChild(title);
+                card.appendChild(output);
+                card.appendChild(button);
+                container.appendChild(card);
+            });
+        }
+
+        // Inicializar a aplicação quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Criar os cartões de padrões
+            createPatternCards();
+            
+            // Configurar o botão da árvore de natal
+            const treeButton = document.getElementById('generate-tree');
+            const treeOutput = document.getElementById('tree-output');
+            
+            treeButton.addEventListener('click', function() {
+                treeOutput.textContent = generateChristmasTree(10);
+            });
+            
+            // Gerar automaticamente alguns padrões para demonstração
+            setTimeout(() => {
+                document.querySelectorAll('.btn-generate')[0].click(); // Quadrado
+                document.querySelectorAll('.btn-generate')[2].click(); // Triângulo retângulo
+                document.querySelectorAll('.btn-generate')[6].click(); // Pirâmide
+                document.querySelectorAll('.btn-generate')[9].click(); // Diamante
+            }, 500);
+        });
+    </script>
+</body>
+</html>
